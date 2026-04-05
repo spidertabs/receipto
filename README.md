@@ -1,6 +1,31 @@
-# 🧾 Receipto — Flutter Receipt PDF App
+<p align="center">
+  <img src="assets/images/icon.png" alt="Receipto Logo" width="120" height="120"/>
+</p>
 
-A lightweight, fully offline Flutter app for generating professional PDF receipts for individuals and businesses. No server. No internet required. Everything stays on your device.
+<h1 align="center">🧾 Receipto</h1>
+<p align="center">A lightweight, fully offline Flutter app for generating professional PDF receipts.<br/>No server. No internet required. Everything stays on your device.</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Flutter-3.x-blue?logo=flutter" />
+  <img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS-green" />
+  <img src="https://img.shields.io/badge/License-MIT-lightgrey" />
+  <img src="https://img.shields.io/badge/Network-Offline-orange" />
+</p>
+
+---
+
+## 📸 Screenshots
+
+<p align="center">
+  <img src="assets/screenshots/home_screen.jpg" alt="Home — Receipt History" width="30%" />
+  &nbsp;&nbsp;
+  <img src="assets/screenshots/build_receipt_screen.jpg" alt="Build Receipt" width="30%" />
+  &nbsp;&nbsp;
+  <img src="assets/screenshots/preview_screen.jpg" alt="PDF Preview & Export" width="30%" />
+</p>
+<p align="center">
+  <sub>Home &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Build Receipt &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Preview & Export</sub>
+</p>
 
 ---
 
@@ -14,6 +39,20 @@ A lightweight, fully offline Flutter app for generating professional PDF receipt
 | PDF Engine | pdf + printing packages |
 | State Mgmt | Provider |
 | Network | None — fully offline |
+
+---
+
+## ✨ Features
+
+| Feature | Description |
+|---|---|
+| 🔁 Mode Toggle | Switch between Personal and Business receipt |
+| ➕ Smart Item Entry | Add items with name, qty, price — totals auto-calculated |
+| 👁️ Live Preview | See exactly how the PDF will look before downloading |
+| 📥 PDF Export | Download, share (WhatsApp/Email), or print |
+| 🗂️ Receipt History | All receipts saved locally via Hive |
+| 🏪 Business Fields | Logo, Company Name, TIN, Tax Rate |
+| 🔒 Fully Offline | Zero internet. Zero server. Data stays on device |
 
 ---
 
@@ -54,24 +93,29 @@ A lightweight, fully offline Flutter app for generating professional PDF receipt
 lib/
 ├── main.dart
 ├── models/
-│   ├── receipt.dart          # Receipt + ReceiptItem data classes
-│   └── receipt.g.dart        # Hive generated adapter (run build_runner)
+│   ├── receipt.dart               # Receipt + ReceiptItem data classes
+│   └── receipt.g.dart             # Hive generated adapter (run build_runner)
 ├── providers/
-│   └── receipt_provider.dart # ChangeNotifier state
+│   └── receipt_provider.dart      # ChangeNotifier state
 ├── screens/
-│   ├── home_screen.dart      # History list
+│   ├── home_screen.dart           # History list
 │   ├── build_receipt_screen.dart  # Create/edit receipt
-│   └── preview_screen.dart   # Live preview + export
+│   └── preview_screen.dart        # Live preview + export
 ├── services/
-│   ├── storage_service.dart  # Hive read/write
-│   └── pdf_service.dart      # PDF generation logic
+│   ├── storage_service.dart       # Hive read/write
+│   └── pdf_service.dart           # PDF generation logic
 └── widgets/
     ├── item_row.dart
     ├── receipt_card.dart
     └── mode_banner.dart
 assets/
-├── fonts/                    # Optional custom fonts
-└── images/                   # Default logo placeholder
+├── fonts/                         # Optional custom fonts
+├── images/
+│   └── logo.png                   # App logo (also used in Business PDF header)
+└── screenshots/
+    ├── home_screen.png
+    ├── build_receipt_screen.png
+    └── preview_screen.png
 ```
 
 ---
@@ -122,26 +166,13 @@ dev_dependencies:
 
 ---
 
-## ✨ Features
-
-| Feature | Description |
-|---|---|
-| 🔁 Mode Toggle | Switch between Personal and Business receipt |
-| ➕ Smart Item Entry | Add items with name, qty, price — totals auto-calculated |
-| 👁️ Live Preview | See exactly how the PDF will look before downloading |
-| 📥 PDF Export | Download, share (WhatsApp/Email), or print |
-| 🗂️ Receipt History | All receipts saved locally via Hive |
-| 🏪 Business Fields | Logo, Company Name, TIN, Tax Rate |
-| 🔒 Fully Offline | Zero internet. Zero server. Data stays on device |
-
----
-
 ## 🔧 Notes
 
 - Run `build_runner` every time you change Hive model annotations
 - Logo image is stored as a file path string; picked via `image_picker`
 - PDF bytes are generated in memory — no temp files needed for sharing
 - Hive box name: `'receipts'`
+- Place screenshot images in `assets/screenshots/` to populate the README preview above
 
 ---
 
